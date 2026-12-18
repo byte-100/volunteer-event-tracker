@@ -44,3 +44,27 @@ CREATE TABLE IF NOT EXISTS event_signups (
     FOREIGN KEY (event_id) REFERENCES events(event_id),
     UNIQUE (volunteer_id, event_id)
 );
+
+# ------------------------------------------------------------
+# Table 4: volunteer_hours (tracks hours logged per sign-up)
+# ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS volunteer_hours (
+    hours_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+    signup_id    INTEGER NOT NULL,
+    hours_logged REAL    NOT NULL CHECK (hours_logged > 0 AND hours_logged <= 24),
+    logged_date  TEXT    NOT NULL,
+    FOREIGN KEY (signup_id) REFERENCES event_signups(signup_id)
+);
+
+# ------------------------------------------------------------
+# Table 5: event_funds (tracks donations/funds per event)
+# ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS event_funds (
+    fund_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_id      INTEGER NOT NULL,
+    donor_name    TEXT    NOT NULL DEFAULT 'Anonymous',
+    amount        REAL    NOT NULL CHECK (amount > 0),
+    currency      TEXT    NOT NULL DEFAULT 'USD',
+    received_date TEXT    NOT NULL,
+    FOREIGN KEY (event_id) REFERENCES events(event_id)
+);
