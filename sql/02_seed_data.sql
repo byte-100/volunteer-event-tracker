@@ -22,3 +22,14 @@ VALUES
     ('Marcus Chen', 'marcus.chen@example.com', 1),
     ('Priya Patel', 'priya.patel@example.com', 1),
     ('Devon Brooks', 'devon.brooks@example.com', 0);
+
+-- ------------------------------------------------------------
+-- Insert sample sign-ups (signup_id 1..5)
+-- ------------------------------------------------------------
+INSERT INTO event_signups (volunteer_id, event_id, signup_date, attendance_status)
+VALUES
+    (1, 1, '2027-01-05', 'Registered'),
+    (2, 1, '2027-01-06', 'Registered'),
+    (1, 2, '2027-01-12', 'Attended'),
+    (3, 2, '2027-01-14', 'Registered'),
+    (2, 3, '2026-11-28', 'Attended');
