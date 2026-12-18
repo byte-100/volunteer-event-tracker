@@ -30,3 +30,17 @@ CREATE TABLE IF NOT EXISTS volunteers (
     is_active    INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
 );
 
+# ------------------------------------------------------------
+# Table 3: event_signups (bridge table: volunteers <-> events)
+# ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS event_signups (
+    signup_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    volunteer_id      INTEGER NOT NULL,
+    event_id          INTEGER NOT NULL,
+    signup_date       TEXT    NOT NULL,
+    attendance_status TEXT    NOT NULL DEFAULT 'Registered'
+                              CHECK (attendance_status IN ('Registered', 'Attended', 'No-Show', 'Cancelled')),
+    FOREIGN KEY (volunteer_id) REFERENCES volunteers(volunteer_id),
+    FOREIGN KEY (event_id) REFERENCES events(event_id),
+    UNIQUE (volunteer_id, event_id)
+);
