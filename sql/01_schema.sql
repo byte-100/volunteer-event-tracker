@@ -1,15 +1,13 @@
-# ============================================================
-# 01_SCHEMA.SQL — COMMUNITY & VOLUNTEER EVENT TRACKER
-# ============================================================
+-- ============================================================
+-- 01_SCHEMA.SQL — COMMUNITY & VOLUNTEER EVENT TRACKER
+-- ============================================================
 
-# ------------------------------------------------------------
-# Turn on Foreign Key enforcement in SQLite
-# ------------------------------------------------------------
+-- Turn on Foreign Key enforcement in SQLite
 PRAGMA foreign_keys = ON;
 
-# ------------------------------------------------------------
-# Table 1: events (stores volunteer events & capacity)
-# ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- Table 1: events (stores volunteer events & capacity)
+-- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS events (
     event_id       INTEGER PRIMARY KEY AUTOINCREMENT,
     event_name     TEXT    NOT NULL,
@@ -20,9 +18,9 @@ CREATE TABLE IF NOT EXISTS events (
                            CHECK (status IN ('Planned', 'Active', 'Completed', 'Cancelled'))
 );
 
-# ------------------------------------------------------------
-# Table 2: volunteers (stores unique volunteer profiles)
-# ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- Table 2: volunteers (stores unique volunteer profiles)
+-- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS volunteers (
     volunteer_id INTEGER PRIMARY KEY AUTOINCREMENT,
     full_name    TEXT    NOT NULL,
@@ -30,9 +28,9 @@ CREATE TABLE IF NOT EXISTS volunteers (
     is_active    INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
 );
 
-# ------------------------------------------------------------
-# Table 3: event_signups (bridge table: volunteers <-> events)
-# ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- Table 3: event_signups (bridge table: volunteers <-> events)
+-- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS event_signups (
     signup_id         INTEGER PRIMARY KEY AUTOINCREMENT,
     volunteer_id      INTEGER NOT NULL,
@@ -45,9 +43,9 @@ CREATE TABLE IF NOT EXISTS event_signups (
     UNIQUE (volunteer_id, event_id)
 );
 
-# ------------------------------------------------------------
-# Table 4: volunteer_hours (tracks hours logged per sign-up)
-# ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- Table 4: volunteer_hours (tracks hours logged per sign-up)
+-- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS volunteer_hours (
     hours_id     INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id    INTEGER NOT NULL,
@@ -56,9 +54,9 @@ CREATE TABLE IF NOT EXISTS volunteer_hours (
     FOREIGN KEY (signup_id) REFERENCES event_signups(signup_id)
 );
 
-# ------------------------------------------------------------
-# Table 5: event_funds (tracks donations/funds per event)
-# ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- Table 5: event_funds (tracks donations/funds per event)
+-- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS event_funds (
     fund_id       INTEGER PRIMARY KEY AUTOINCREMENT,
     event_id      INTEGER NOT NULL,
