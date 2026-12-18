@@ -33,3 +33,21 @@ VALUES
     (1, 2, '2027-01-12', 'Attended'),
     (3, 2, '2027-01-14', 'Registered'),
     (2, 3, '2026-11-28', 'Attended');
+
+-- ------------------------------------------------------------
+-- Insert logged volunteer hours (linked to signup_id)
+-- ------------------------------------------------------------
+INSERT INTO volunteer_hours (signup_id, hours_logged, logged_date)
+VALUES
+    (3, 4.5, '2027-02-06'),
+    (5, 3.0, '2026-12-10'),
+    (5, 2.5, '2026-12-10');
+
+-- ------------------------------------------------------------
+-- Insert event donations/funds (linked to event_id)
+-- ------------------------------------------------------------
+INSERT INTO event_funds (event_id, donor_name, amount, currency, received_date)
+VALUES
+    (1, 'Green Leaf Co-op', 250.00, 'USD', '2027-01-03'),
+    (2, 'Anonymous', 100.00, 'USD', '2027-01-15'),
+    (3, 'City Hardware', 500.00, 'USD', '2026-12-01');
