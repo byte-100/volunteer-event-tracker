@@ -28,9 +28,9 @@ VALUES
 -- ------------------------------------------------------------
 INSERT INTO event_signups (volunteer_id, event_id, signup_date, attendance_status)
 VALUES
-    (1, 1, '2027-01-05', 'Registered'),
+    (1, 1, '2027-01-06', 'Registered'),
     (2, 1, '2027-01-06', 'Registered'),
-    (1, 2, '2027-01-12', 'Attended'),
+    (1, 2, '2027-01-18', 'Attended'),
     (3, 2, '2027-01-14', 'Registered'),
     (2, 3, '2026-11-28', 'Attended');
 
@@ -40,14 +40,13 @@ VALUES
 INSERT INTO volunteer_hours (signup_id, hours_logged, logged_date)
 VALUES
     (3, 4.5, '2027-02-06'),
-    (5, 3.0, '2026-12-10'),
-    (5, 2.5, '2026-12-10');
+    (5, 3.0, '2026-12-10');
 
 -- ------------------------------------------------------------
--- Insert event donations/funds (linked to event_id)
+-- Insert sample event funds (linked to event_id)
 -- ------------------------------------------------------------
 INSERT INTO event_funds (event_id, donor_name, amount, currency, received_date)
 VALUES
-    (1, 'Green Leaf Co-op', 250.00, 'USD', '2027-01-03'),
-    (2, 'Anonymous', 100.00, 'USD', '2027-01-15'),
-    (3, 'City Hardware', 500.00, 'USD', '2026-12-01');
+    (1, 'Anonymous', 150.00, 'USD', '2027-01-05'),
+    (2, 'Civic Partners', 500.00, 'USD', '2027-01-20'),
+    (3, 'Library Friends', 250.00, 'USD', '2026-12-01');
