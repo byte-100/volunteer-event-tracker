@@ -12,4 +12,4 @@
 2. **Sign-Ups:** Register volunteers (unique active volunteer + event pair).
 3. **Hours:** Log shift hours (`0 < hours <= 24`, valid registration).
 4. **Funds:** Record event donations (`amount > 0`, valid event).
-5. **Reporting/DQ:** Summarize all events (`LEFT JOIN`) and flag negatives, duplicates, and orphans.
+5. **Reporting/DQ:** Summarize all events (`LEFT JOIN`) and flag negatives, duplicates, and orphans. No newline at end of file
