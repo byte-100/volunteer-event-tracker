@@ -19,3 +19,14 @@ CREATE TABLE IF NOT EXISTS events (
     status         TEXT    NOT NULL DEFAULT 'Planned'
                            CHECK (status IN ('Planned', 'Active', 'Completed', 'Cancelled'))
 );
+
+# ------------------------------------------------------------
+# Table 2: volunteers (stores unique volunteer profiles)
+# ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS volunteers (
+    volunteer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name    TEXT    NOT NULL,
+    email        TEXT    NOT NULL UNIQUE,
+    is_active    INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
+);
+
