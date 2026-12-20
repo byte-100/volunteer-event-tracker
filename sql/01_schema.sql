@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS volunteer_hours (
     hours_logged REAL    NOT NULL CHECK (hours_logged > 0 AND hours_logged <= 24),
     logged_date  TEXT    NOT NULL,
     FOREIGN KEY (signup_id) REFERENCES event_signups(signup_id)
+    
 );
 
 -- ------------------------------------------------------------
