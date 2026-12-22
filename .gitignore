@@ -1,8 +1,12 @@
 # Byte-compiled Python & virtual environments
 __pycache__/
 *.py[cod]
+*.pyc
 .venv/
 venv/
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
 .env
 
 # SQLite databases & temporary journal files
@@ -10,7 +14,15 @@ venv/
 *.sqlite
 *.sqlite3
 *.db-journal
+*.db-wal
+*.db-shm
 *.sqlite-journal
+
+# Expo / Node dependencies & build output
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
 
 # OS & editor files
 .DS_Store
