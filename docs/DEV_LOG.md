@@ -17,5 +17,6 @@
 - **Stuck / Fixed:** Clarified that append commands run at the repo root, not inside `mobile/`.
 - **Commits:** `docs: add starter engineering logs and project context`
 - **Next:** Inspect `volunteer_tracker.db` tables with `sqlite_master` and `PRAGMA table_info`.
+- **Verified Foreign Keys:** Ran `PRAGMA foreign_key_list` on `event_signups` (2 links: `events`, `volunteers`), `volunteer_hours` (1 link: `event_signups`), and `event_funds` (1 link: `events`). All use `NO ACTION` on update/delete.
 
 
